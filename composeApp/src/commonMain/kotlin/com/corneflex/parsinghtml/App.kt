@@ -12,9 +12,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.corneflex.parsinghtml.htmlparser.fromHtml
-import com.corneflex.parsinghtml.htmlparser.config.htmlParserConfig
-import com.corneflex.parsinghtml.htmlparser.models.StyleProperties
+import com.corneflex.htmlparser.fromHtml
+import com.corneflex.htmlparser.config.htmlParserConfig
+import com.corneflex.htmlparser.config.customTag
+import com.corneflex.htmlparser.handlers.tag
+import com.corneflex.htmlparser.models.StyleProperties
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -154,21 +156,48 @@ fun App() {
                 """.trimIndent()
             )
 
-            // Example 9: Custom tag with DSL
+            // Example 9: Custom tag with DSL (multiple syntaxes)
             HtmlCard(
-                title = "9. Custom Tag (highlight)",
+                title = "9. Custom Tags (DSL Sugar)",
                 html = """
-                    This is normal text with <highlight>custom highlighted text</highlight> using DSL.
+                    <highlight>Highlight 1</highlight>
+                    <badge type="success">Success</badge>
+                    <price>$99.99</price>
                 """.trimIndent(),
                 customConfig = htmlParserConfig {
-                    tag("highlight") {
+                    // Syntax 1: invoke operator
+                    "highlight" {
+                        StyleProperties(
+                            color = Color.White,
+                            background = Color(0xFF6200EE)
+                        )
+                    }
+
+                    // Syntax 2: customTag with builder
+                    customTag("badge") {
                         style { element ->
+                            val type = element.attributes["type"]
+                            val badgeColor = when (type) {
+                                "success" -> Color(0xFF4CAF50)
+                                "error" -> Color(0xFFF44336)
+                                else -> Color.Gray
+                            }
                             StyleProperties(
                                 color = Color.White,
-                                background = Color(0xFF6200EE)
+                                background = badgeColor,
+                                fontSize = 12.sp
                             )
                         }
                     }
+
+                    // Syntax 3: using tag function
+                    tag("price", style = {
+                        StyleProperties(
+                            color = Color(0xFFE91E63),
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    })
                 }
             )
 
@@ -191,7 +220,7 @@ fun HtmlCard(
     title: String,
     html: String,
     onLinkClick: ((String) -> Unit)? = null,
-    customConfig: com.corneflex.parsinghtml.htmlparser.config.HtmlParserConfig? = null
+    customConfig: com.corneflex.htmlparser.config.HtmlParserConfig? = null
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),

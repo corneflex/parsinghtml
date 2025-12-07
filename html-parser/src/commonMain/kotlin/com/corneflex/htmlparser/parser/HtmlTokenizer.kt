@@ -1,4 +1,4 @@
-package com.corneflex.parsinghtml.htmlparser.parser
+package com.corneflex.htmlparser.parser
 
 /**
  * Token types produced by the HTML tokenizer
@@ -229,7 +229,26 @@ class HtmlTokenizer(private val html: String) {
             "&ndash;" to "–",
             "&laquo;" to "«",
             "&raquo;" to "»",
-            "&hellip;" to "…"
+            "&hellip;" to "…",
+            "&prime;" to "′",
+            "&Prime;" to "″",
+            "&lsaquo;" to "‹",
+            "&rsaquo;" to "›",
+            "&oline;" to "‾",
+            "&frasl;" to "⁄",
+            "&lsquo;" to "'",
+            "&rsquo;" to "'",
+            "&sbquo;" to "‚",
+            "&ldquo;" to """,
+            "&rdquo;" to """,
+            "&bdquo;" to "„",
+            "&dagger;" to "†",
+            "&Dagger;" to "‡",
+            "&bull;" to "•",
+            "&ldquo;" to "“",
+            "&rdquo;" to "”",
+            "&lsaquo;" to "“",
+            "&rsaquo;" to "”"
         )
     }
 }

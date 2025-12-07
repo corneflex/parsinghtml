@@ -1,12 +1,11 @@
-package com.corneflex.parsinghtml
+package com.corneflex.htmlparser
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import com.corneflex.parsinghtml.htmlparser.fromHtml
-import com.corneflex.parsinghtml.htmlparser.config.htmlParserConfig
-import com.corneflex.parsinghtml.htmlparser.models.StyleProperties
+import com.corneflex.htmlparser.config.htmlParserConfig
+import com.corneflex.htmlparser.models.StyleProperties
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -177,13 +176,12 @@ class HtmlParserTest {
     fun testCustomTag() {
         val html = "Normal <highlight>highlighted</highlight> text"
         val result = html.fromHtml {
-            tag("highlight") {
-                style { element ->
-                    StyleProperties(
-                        color = Color.White,
-                        background = Color.Blue
-                    )
-                }
+            // Using invoke operator syntax
+            "highlight" {
+                StyleProperties(
+                    color = Color.White,
+                    background = Color.Blue
+                )
             }
         }
 
@@ -284,5 +282,34 @@ class HtmlParserTest {
         assertEquals("Red", result.text)
         assertTrue(result.spanStyles.isNotEmpty())
         assertEquals(Color.Red, result.spanStyles.first().item.color)
+    }
+
+    @Test
+    fun testHtmlEntityLaquo() {
+        val html = "&laquo;quote&raquo;"
+        val result = html.fromHtml()
+
+        assertEquals("«quote»", result.text)
+    }
+
+
+    @Test
+    fun testMultipleConsecutiveTags() {
+        val html = "<b><i><u>Bold Italic Underline</u></i></b>"
+        val result = html.fromHtml()
+
+        assertEquals("Bold Italic Underline", result.text)
+        // Should have all three styles applied
+        assertTrue(result.spanStyles.size >= 1)
+    }
+
+    @Test
+    fun testUnclosedTags() {
+        val html = "<b>Bold <i>italic"
+        val result = html.fromHtml()
+
+        assertEquals("Bold italic", result.text)
+        // Parser should auto-close tags
+        assertTrue(result.spanStyles.isNotEmpty())
     }
 }

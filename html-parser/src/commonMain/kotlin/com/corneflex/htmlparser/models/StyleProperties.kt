@@ -1,4 +1,4 @@
-package com.corneflex.parsinghtml.htmlparser.models
+package com.corneflex.htmlparser.models
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle

@@ -1,4 +1,4 @@
-package com.corneflex.parsinghtml.htmlparser.models
+package com.corneflex.htmlparser.models
 
 /**
  * Represents a node in the parsed HTML tree
